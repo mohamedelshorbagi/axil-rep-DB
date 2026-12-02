@@ -8,8 +8,7 @@ PostgreSQL schema, migrations, constraints, indexes, views and seed data for AXI
 AXIL-REP is the production system built from the MedicalTech V1 prototype. It has five repositories sharing one Plane project `axil-rep` (identifier `AXILR`): axil-rep-FE, axil-rep-BE, axil-rep-DB, axil-rep-Mobile, axil-rep-Mobile-ph. This is `axil-rep-DB`; the others are: axil-rep-FE, axil-rep-BE, axil-rep-Mobile, axil-rep-Mobile-ph.
 
 ## Approved technology stack
-PostgreSQL. The PostgreSQL version, migration tool, naming of the migration folder and seed tooling are NOT yet approved.
-Only the baseline above is approved. Never add a dependency, framework or version that is not listed as approved in `docs/STACK.md`. If a task needs something unapproved, stop and ask.
+Decisions D1-D7 and the technology table are in `docs/STACK.md`; that file is the source of truth and it marks what is decided, what is only proposed, and which versions are verified. Pin the exact versions of any package in the scaffold task from the package manager, never from memory. Do not add a dependency, framework or version that `docs/STACK.md` does not list. If a task needs something unapproved, stop and ask.
 
 ## Architecture
 Schema-as-code with ordered, forward-only migrations that are re-runnable on a fresh database and upgradable on an existing one. Integrity rules are enforced in the database where they are cheap and absolute: status values constrained to the agreed lifecycles, no negative stock or sample balance, unique client IDs for idempotent sync, append-only stock movements and points ledger, one special-discount request per order. The BE owns behaviour; the DB owns integrity.
