@@ -7,9 +7,9 @@ Status date: 2026-12-02. The repository has no code yet, so nothing below has be
 |---|---|---|
 | Database engine | PostgreSQL | 18 (18.7 was the newest 18.x on 12 Nov 2026, verified). 19 was released 19 Nov 2026 and is deliberately not used yet |
 | Migration tool | Flyway (plain SQL, forward-only) | decided (D1); version pinned at scaffold |
-| Naming | lower_snake_case tables and columns | proposed |
-| Schema tests | SQL tests run in CI against a throwaway PostgreSQL 18 | proposed |
-| CI | GitHub Actions: apply migrations to an empty database, then on top of the previous release | proposed |
+| Naming | lower_snake_case tables and columns | decided (defaults accepted 2026-12-03) |
+| Schema tests | SQL tests run in CI against a throwaway PostgreSQL 18 | decided (defaults accepted 2026-12-03) |
+| CI | GitHub Actions: apply migrations to an empty database, then on top of the previous release | deferred by the owner; GitHub CI comes later |
 
 Upgrading to PostgreSQL 19 is a separate decision to take after the hosting environments of the first customers are known.
 
@@ -24,8 +24,8 @@ Upgrading to PostgreSQL 19 is a separate decision to take after the hosting envi
 | D6 | Flutter apps use Bloc for state, Drift (SQLite) for local storage and FCM for push. | Mobile, Mobile-ph |
 | D7 | The Angular apps use PrimeNG. English and Arabic with RTL are required. | FE |
 
-## Items proposed by Claude, NOT yet confirmed
-Anything marked "proposed" in the table above has not been decided by the project owner. Confirm before the first scaffold task uses it.
+## Defaults accepted
+On 2026-12-03 the project owner accepted every item Claude had proposed. GitHub CI is deferred: no workflow files are added until the owner asks. Still open: the first SMS provider, the background job library (BE), and exact package versions, which the scaffold task pins.
 
 ## Version policy
 - "Verified" means checked against the package registry or the vendor's support page on 2026-12-02.
