@@ -33,4 +33,4 @@ On 2026-12-03 the project owner accepted every item Claude had proposed. GitHub 
 - Never copy a version from memory.
 
 ## Verification commands
-Recorded here by the scaffold task once the project exists. Never claim a check passed unless it was run.
+`PGBIN=/usr/lib/postgresql/<major>/bin tests/run_tests.sh` (see docs/TESTING.md). First run on 2026-12-03 used PostgreSQL 16.15 because it was the only server installed on the machine; the target is PostgreSQL 18, so the suite must still be run once against 18. Flyway was not installed on that machine, so `flyway migrate` has not been run yet either. Never claim a check passed unless it was run.

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Applies every migration to an empty throwaway PostgreSQL, then the seed twice, then runs the
+# SQL constraint tests. Needs the PostgreSQL server binaries (PGBIN) and runs as a non-root user.
+# Usage: PGBIN=/usr/lib/postgresql/16/bin tests/run_tests.sh
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PGBIN="${PGBIN:-/usr/lib/postgresql/18/bin}"
+WORK="$(mktemp -d)"
+PORT="${PGPORT:-54329}"
+trap '"$PGBIN/pg_ctl" -D "$WORK/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$WORK"' EXIT
+
+"$PGBIN/initdb" -D "$WORK/data" -A trust -U postgres >/dev/null
+"$PGBIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -k $WORK -c listen_addresses=''" -w -l "$WORK/log" start >/dev/null
+PSQL=("$PGBIN/psql" -h "$WORK" -p "$PORT" -U postgres -v ON_ERROR_STOP=1 -q)
+
+"${PSQL[@]}" -c "CREATE DATABASE axil_test" >/dev/null
+DB=(-d axil_test)
+
+echo "== migrations on an empty database"
+for f in "$ROOT"/migrations/V*.sql; do echo "apply $(basename "$f")"; "${PSQL[@]}" "${DB[@]}" -f "$f" >/dev/null; done
+
+echo "== seed, first run"
+for f in "$ROOT"/seed/R__*.sql; do "${PSQL[@]}" "${DB[@]}" -f "$f" >/dev/null; done
+echo "== seed, second run (must change nothing)"
+BEFORE=$("${PSQL[@]}" "${DB[@]}" -At -c "SELECT (SELECT count(*) FROM role)||','||(SELECT count(*) FROM permission)||','||(SELECT count(*) FROM role_permission)")
+for f in "$ROOT"/seed/R__*.sql; do "${PSQL[@]}" "${DB[@]}" -f "$f" >/dev/null; done
+AFTER=$("${PSQL[@]}" "${DB[@]}" -At -c "SELECT (SELECT count(*) FROM role)||','||(SELECT count(*) FROM permission)||','||(SELECT count(*) FROM role_permission)")
+[ "$BEFORE" = "$AFTER" ] && echo "PASS seed idempotent ($AFTER)" || { echo "FAIL seed not idempotent: $BEFORE vs $AFTER"; exit 1; }
+
+echo "== constraint tests"
+"${PSQL[@]}" "${DB[@]}" -f "$ROOT/tests/identity_schema_test.sql" 2>&1 | grep -E "PASS|FAIL|ERROR" || true
+if "${PSQL[@]}" "${DB[@]}" -f "$ROOT/tests/identity_schema_test.sql" 2>&1 | grep -qE "FAIL|ERROR"; then echo "RESULT: FAILED"; exit 1; fi
+echo "RESULT: all checks passed"

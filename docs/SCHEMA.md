@@ -1,0 +1,20 @@
+# Schema — axil-rep-DB
+
+Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, repeatable reference data in `seed/`. Every table below is created by the task named next to it.
+
+## Identity (AXILR-41, `migrations/V001__identity_schema.sql`)
+| Table | Purpose |
+|---|---|
+| `role` | The 11 roles: bu_manager, area_manager, district_manager, medical_rep, sales_manager, sales_supervisor, sales_rep, tele_sales, warehouse_manager, admin, pharmacy. `hierarchy` is medical, sales, warehouse, pharmacy or admin; the medical and sales hierarchies are separate and admin sees everything. |
+| `permission`, `role_permission` | Permission catalogue and grants. The seed grants every permission to admin only; later tasks add their own permissions and grants in their own repeatable seed files. |
+| `app_user` | Staff sign in by email, pharmacies by phone; at least one is required. Email is unique ignoring case, phone is unique. `manager_id` records who a user reports to. Stores only a password hash. |
+| `user_role` | A user can hold several roles (the field app switches between medical and sales). |
+| `user_scope` | Data scope per user: global, business_unit, area, district, territory, warehouse or pharmacy. `scope_ref` has no foreign key yet because the target tables arrive in later tasks. |
+| `refresh_session` | Rotating refresh tokens (hash only) grouped by `family_id`, so reuse of an old token can revoke the family. |
+| `password_token` | Single-use set/reset password links (hash only). Validity comes from per-company configuration in the BE (default 24 hours). |
+| `audit_log` | Append only: update, delete and truncate are rejected by triggers. `on_behalf_of_user_id` records "done by manager for rep". |
+
+## Conventions
+- Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
+- Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.
+- Seed files are idempotent (`ON CONFLICT`) and contain no company data.
