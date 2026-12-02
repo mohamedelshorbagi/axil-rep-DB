@@ -1,0 +1,56 @@
+# Progress — axil-rep-DB
+
+- Last updated: 2026-12-02
+- Repository: axil-rep-DB (https://github.com/mohamedelshorbagi/axil-rep-DB)
+- Source of truth for tasks: Plane project `axil-rep` (identifier `AXILR`)
+- Status terms (identical in all five repos): Backlog, Ready for Development, In Progress, In Review, Changes Requested, Ready to Merge, Done, Blocked. A task is Completed only when its PR is merged into `dev`.
+
+## Repository state
+Empty repository. Local clone has no remote commits; `dev` branch does not exist on GitHub yet. No code, no scaffold, no CI. Initial setup (first commit and `dev`) awaits GitHub write access and user approval.
+
+## Completed tasks
+None.
+
+## In progress
+None.
+
+## Waiting for review
+None.
+
+## Blocked
+None recorded. All tasks are blocked in practice until the repository has `dev` and the stack is approved.
+
+## Merged PRs
+None.
+
+## Known issues
+- No push access to the remote from the Claude session yet.
+- Technology versions and tooling not yet approved (see STACK.md).
+- BRD/SRS not yet reconciled with the Plane backlog.
+- Assumed items to confirm: medical rep GPS zone 200 m; offline conflict rule.
+
+## Pending tasks (all Backlog)
+| Plane ID | Task | Story | Status |
+|---|---|---|---|
+| AXILR-41 | Identity schema: users, roles, permissions, scopes, sessions, audit log | S1.1 | Backlog |
+| AXILR-101 | Per-company configuration schema and seed data | S1.3 | Backlog |
+| AXILR-50 | Catalog schema | S2.1 | Backlog |
+| AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | Backlog |
+| AXILR-55 | Pharmacy schema: system codes, registrations, documents, areas | S3.1 | Backlog |
+| AXILR-59 | Orders schema | S3.2 | Backlog |
+| AXILR-104 | Special discount request schema | S4.2 | Backlog |
+| AXILR-106 | Delivery and check-in schema | S4.3 | Backlog |
+| AXILR-71 | Inventory schema: batches, movements, minimum levels, reservations | S5.1 | Backlog |
+| AXILR-76 | Doctors, specialties, territories and rep assignment schema | S6.1 | Backlog |
+| AXILR-108 | Weekly plan schema | S6.2 | Backlog |
+| AXILR-110 | Visit schema | S7.1 | Backlog |
+| AXILR-111 | Sample allocation and deck/usage schema | S7.2 | Backlog |
+| AXILR-113 | Marketing activity, spend and linked-pharmacy sales schema | S8.1 | Backlog |
+| AXILR-114 | Targets and expenses schema | S8.2 | Backlog |
+| AXILR-116 | Returns schema | S9.1 | Backlog |
+| AXILR-118 | Points ledger, supplier invoices and offers schema | S9.2 | Backlog |
+| AXILR-120 | Notifications, device tokens and SMS delivery log schema | S10.1 | Backlog |
+| AXILR-123 | Sync support: change tracking, client ids, reporting views/indexes | S10.2 | Backlog |
+
+## Next recommended tasks
+Foundation first, after the scaffold/stack approval and `dev` exist: the tasks of story S1.1 for this repo (AXILR-41 Identity schema: users, roles, permissions, scopes, sessions, audit log), then the rest in story order. Respect dependencies: a DB schema task precedes its BE task, which precedes its client tasks.
