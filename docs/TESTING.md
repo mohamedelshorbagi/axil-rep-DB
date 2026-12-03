@@ -4,7 +4,9 @@
 apply all migrations to an empty database, apply them on top of the previous release, run constraint tests (negative stock rejected, duplicate client id rejected, invalid status rejected), and verify seed scripts are idempotent.
 
 ## Commands
-Commands depend on the migration tool, which is not yet approved. Record the real migrate/rollback/test commands here when it is chosen; never claim a migration ran without running it against a real PostgreSQL instance.
+- Full local run (throwaway PostgreSQL, applies every `migrations/V*.sql` to an empty database, runs every `seed/R__*.sql` twice and checks nothing changed, then runs the SQL constraint tests in `tests/`): `PGBIN=/usr/lib/postgresql/<major>/bin tests/run_tests.sh`. It must run as a non-root user because `initdb` refuses root.
+- Flyway itself (settings in `flyway.conf`, connection from `FLYWAY_URL`, `FLYWAY_USER`, `FLYWAY_PASSWORD`): `flyway migrate`. Migrations are forward-only; there is no undo.
+- Each `tests/*_test.sql` file uses a helper that accepts only constraint violations and our own raised errors as a pass, so a typo cannot pass as a rule.
 
 ## Rules
 - Run the relevant checks before every commit; record real results in the PR and in PROGRESS.md.

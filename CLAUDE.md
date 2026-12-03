@@ -15,9 +15,8 @@ Schema-as-code with ordered, forward-only migrations that are re-runnable on a f
 
 ## Folder structure
 ```text
-(proposed; becomes real when the scaffold task merges)
-migrations/   ordered, forward-only migrations
-seed/         reference data and per-company defaults (pricing rule defaults, master data)
+migrations/   ordered, forward-only Flyway migrations (V001__...sql)
+seed/         idempotent repeatable seeds, reference data and per-company defaults (R__...sql)
 views/        reporting views
 tests/        migration and constraint tests
 ```
