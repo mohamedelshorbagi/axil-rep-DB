@@ -13,6 +13,9 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `refresh_session` | Rotating refresh tokens (hash only) grouped by `family_id`, so reuse of an old token can revoke the family. |
 | `password_token` | Single-use set/reset password links (hash only). Validity comes from per-company configuration in the BE (default 24 hours). |
 | `audit_log` | Append only: update, delete and truncate are rejected by triggers. `on_behalf_of_user_id` records "done by manager for rep". |
+| `notification` | In-app inbox (V002): bilingual title/body, optional `ref_type`+`ref_id` deep link, `read_at`. Deleted with the user. |
+| `device_token` | Push tokens per user (android, ios, web); a token is unique. |
+| `sms_messages` | Separate SMS log: one row per outgoing SMS with provider, status (queued, sent, delivered, failed), attempts and timestamps. Kept when the user is deleted. `pharmacy_id` has no foreign key until AXILR-55. Per-pharmacy SMS switches come with AXILR-148. |
 
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
