@@ -29,6 +29,10 @@ AFTER=$("${PSQL[@]}" "${DB[@]}" -At -c "SELECT (SELECT count(*) FROM role)||','|
 [ "$BEFORE" = "$AFTER" ] && echo "PASS seed idempotent ($AFTER)" || { echo "FAIL seed not idempotent: $BEFORE vs $AFTER"; exit 1; }
 
 echo "== constraint tests"
-"${PSQL[@]}" "${DB[@]}" -f "$ROOT/tests/identity_schema_test.sql" 2>&1 | grep -E "PASS|FAIL|ERROR" || true
-if "${PSQL[@]}" "${DB[@]}" -f "$ROOT/tests/identity_schema_test.sql" 2>&1 | grep -qE "FAIL|ERROR"; then echo "RESULT: FAILED"; exit 1; fi
+for t in "$ROOT"/tests/*_test.sql; do
+  echo "-- $(basename "$t")"
+  OUT=$("${PSQL[@]}" "${DB[@]}" -f "$t" 2>&1) || { echo "$OUT" | grep -E "PASS|FAIL|ERROR"; echo "RESULT: FAILED"; exit 1; }
+  echo "$OUT" | grep -E "PASS|FAIL|ERROR" || true
+  if echo "$OUT" | grep -qE "FAIL|ERROR"; then echo "RESULT: FAILED"; exit 1; fi
+done
 echo "RESULT: all checks passed"
