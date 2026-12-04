@@ -16,6 +16,8 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `notification` | In-app inbox (V002): bilingual title/body, optional `ref_type`+`ref_id` deep link, `read_at`. Deleted with the user. |
 | `device_token` | Push tokens per user (android, ios, web); a token is unique. |
 | `sms_messages` | Separate SMS log: one row per outgoing SMS with provider, status (queued, sent, delivered, failed), attempts and timestamps. Kept when the user is deleted. `pharmacy_id` has no foreign key until AXILR-55. Per-pharmacy SMS switches come with AXILR-148. |
+| `pricing_rule` | Editable pricing and loyalty numbers: cash discount 2 %, special-discount threshold EGP 5,000, EGP 0.10 per point, 1 point per EGP 10, points expire after 12 months. Seed never overwrites edits. |
+| `area`, `specialty`, `customer_class`, `expense_type` | Master data, bilingual, with `active` flag. `area` can nest (`parent_id`). `customer_class` has `kind` doctor or pharmacy. Tables start empty: each company supplies its own values. Product lines are in the catalog schema. |
 
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
