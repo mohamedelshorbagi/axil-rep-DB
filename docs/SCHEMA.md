@@ -16,6 +16,8 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `notification` | In-app inbox (V002): bilingual title/body, optional `ref_type`+`ref_id` deep link, `read_at`. Deleted with the user. |
 | `device_token` | Push tokens per user (android, ios, web); a token is unique. |
 | `sms_messages` | Separate SMS log: one row per outgoing SMS with provider, status (queued, sent, delivered, failed), attempts and timestamps. Kept when the user is deleted. `pharmacy_id` has no foreign key until AXILR-55. Per-pharmacy SMS switches come with AXILR-148. |
+| `product_line` | Product lines (bilingual, active, sort order). Starts empty: each company loads its own lines. |
+| `product` | Unique `code`, line, bilingual name/description/use/how-to/storage, dose, pack, pharmacy and public price (EGP, non-negative), product discount percent (0-100), `availability_override` (auto, available, unavailable). Stock-based availability comes from the inventory schema (AXILR-71). |
 
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
