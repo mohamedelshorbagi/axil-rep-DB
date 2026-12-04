@@ -17,6 +17,9 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `device_token` | Push tokens per user (android, ios, web); a token is unique. |
 | `sms_messages` | Separate SMS log: one row per outgoing SMS with provider, status (queued, sent, delivered, failed), attempts and timestamps. Kept when the user is deleted. `pharmacy_id` has no foreign key until AXILR-55. Per-pharmacy SMS switches come with AXILR-148. |
 
+| `company_setting` | Key/value settings per deployment (branding, locale, auth, GPS zones, validation, retention). Keys are `group.name`. Assumed values (200 m medical zone, 10-char rejection reason, server-wins offline rule) are marked ASSUMED in the seed description. |
+| `app_module` | Module on/off flags shown in the web menu and the admin module screen. Seed: `seed/R__company_defaults.sql` inserts missing rows only and never overwrites edits. |
+
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
 - Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.
