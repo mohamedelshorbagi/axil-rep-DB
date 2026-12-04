@@ -1,5 +1,12 @@
 \set ON_ERROR_STOP on
-
+CREATE OR REPLACE FUNCTION pg_temp.expect_fail(stmt text, label text) RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+    BEGIN EXECUTE stmt;
+    EXCEPTION WHEN integrity_constraint_violation OR raise_exception THEN
+        RAISE NOTICE 'PASS %', label; RETURN;
+    END;
+    RAISE EXCEPTION 'FAIL % (statement was accepted)', label;
+END; $$;
 INSERT INTO product_line (id, code, name_en, name_ar) VALUES ('00000000-0000-0000-0000-0000000000b1', 'L1', 'Line 1', 'خط 1');
 SELECT pg_temp.expect_fail($$INSERT INTO product_line (code, name_en, name_ar) VALUES ('L1', 'dup', 'dup')$$, 'duplicate line code rejected');
 INSERT INTO product (code, line_id, name_en, name_ar, pharmacy_price, public_price)
