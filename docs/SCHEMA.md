@@ -22,6 +22,7 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `area`, `specialty`, `customer_class`, `expense_type` | Master data, bilingual, with `active` flag. `area` can nest (`parent_id`). `customer_class` has `kind` doctor or pharmacy. Tables start empty: each company supplies its own values. Product lines are in the catalog schema. |
 | `company_setting` | Key/value settings per deployment (branding, locale, auth, GPS zones, validation, retention). Keys are `group.name`. Assumed values (200 m medical zone, 10-char rejection reason, server-wins offline rule) are marked ASSUMED in the seed description. |
 | `app_module` | Module on/off flags shown in the web menu and the admin module screen. Seed: `seed/R__company_defaults.sql` inserts missing rows only and never overwrites edits. |
+| (seed) `sms.view`, `sms.resend` | Permissions for the SMS report and resend endpoints of the BE (AXILR-94); `seed/R__sms_permissions.sql`, held by admin only. |
 
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
