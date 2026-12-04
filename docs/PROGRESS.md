@@ -16,6 +16,8 @@ None.
 
 ## Waiting for review
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
+- AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
+- AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
 - AXILR-120 notification, device_token, sms_messages (V002, branch feature/AXILR-120-notifications-sms). Checks run: all migrations on empty PostgreSQL 16.15, seed twice, 33 constraint tests passed. Not run: PostgreSQL 18, Flyway.
 
 ## Blocked
@@ -37,6 +39,9 @@ None.
 | AXILR-101 | Per-company configuration schema and seed data | S1.3 | Backlog |
 | AXILR-50 | Catalog schema | S2.1 | In Review |
 | AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | Backlog |
+| AXILR-101 | Per-company configuration schema and seed data | S1.3 | In Review |
+| AXILR-50 | Catalog schema | S2.1 | Backlog |
+| AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | In Review |
 | AXILR-55 | Pharmacy schema: system codes, registrations, documents, areas | S3.1 | Backlog |
 | AXILR-59 | Orders schema | S3.2 | Backlog |
 | AXILR-104 | Special discount request schema | S4.2 | Backlog |

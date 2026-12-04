@@ -5,6 +5,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 PGBIN="${PGBIN:-/usr/lib/postgresql/18/bin}"
 WORK="$(mktemp -d)"
 PORT="${PGPORT:-54329}"
