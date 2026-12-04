@@ -15,6 +15,7 @@ None.
 - AXILR-41 Identity schema (branch `feature/AXILR-41-identity-schema`): migration `V001__identity_schema.sql`, idempotent role/permission seed, `tests/run_tests.sh`, `docs/SCHEMA.md`, `flyway.conf`. Checks run: all migrations applied to an empty PostgreSQL 16.15, seed applied twice with identical counts (11 roles, 4 permissions, 4 grants), 21 constraint tests passed. Not run: PostgreSQL 18, Flyway (neither installed on the machine).
 
 ## Waiting for review
+- AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
 - AXILR-120 notification, device_token, sms_messages (V002, branch feature/AXILR-120-notifications-sms). Checks run: all migrations on empty PostgreSQL 16.15, seed twice, 33 constraint tests passed. Not run: PostgreSQL 18, Flyway.
@@ -35,6 +36,9 @@ None.
 | Plane ID | Task | Story | Status |
 |---|---|---|---|
 | AXILR-41 | Identity schema | S1.1 | Done (merged PR #4) |
+| AXILR-101 | Per-company configuration schema and seed data | S1.3 | Backlog |
+| AXILR-50 | Catalog schema | S2.1 | In Review |
+| AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | Backlog |
 | AXILR-101 | Per-company configuration schema and seed data | S1.3 | In Review |
 | AXILR-50 | Catalog schema | S2.1 | Backlog |
 | AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | In Review |
