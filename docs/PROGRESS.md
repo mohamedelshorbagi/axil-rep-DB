@@ -15,6 +15,7 @@ None.
 - AXILR-41 Identity schema (branch `feature/AXILR-41-identity-schema`): migration `V001__identity_schema.sql`, idempotent role/permission seed, `tests/run_tests.sh`, `docs/SCHEMA.md`, `flyway.conf`. Checks run: all migrations applied to an empty PostgreSQL 16.15, seed applied twice with identical counts (11 roles, 4 permissions, 4 grants), 21 constraint tests passed. Not run: PostgreSQL 18, Flyway (neither installed on the machine).
 
 ## Waiting for review
+- AXILR-53 follow-up: seed `pricing.manage` and `master_data.manage` permissions for the BE pricing and master-data APIs (`seed/R__pricing_permissions.sql`, admin only) with a constraint test. Checks: see PR.
 - AXILR-55 Pharmacy schema: system codes, registration requests, documents (PR to dev). See PR for checks.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
