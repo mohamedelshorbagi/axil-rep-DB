@@ -20,9 +20,11 @@ DO $$ BEGIN
     IF (SELECT count(*) FROM role) <> 11 THEN RAISE EXCEPTION 'FAIL expected 11 roles, got %', (SELECT count(*) FROM role); END IF;
     IF (SELECT count(*) FROM role_permission rp JOIN role r ON r.id = rp.role_id WHERE r.code = 'admin')
        <> (SELECT count(*) FROM permission) THEN RAISE EXCEPTION 'FAIL admin does not hold every permission'; END IF;
-    IF EXISTS (SELECT 1 FROM role_permission rp JOIN role r ON r.id = rp.role_id WHERE r.code <> 'admin') THEN
-        RAISE EXCEPTION 'FAIL a non-admin role has permissions in the seed'; END IF;
-    RAISE NOTICE 'PASS seed: 11 roles, admin holds all permissions';
+    -- the only seeded grant outside admin: the warehouse manager may switch product availability (AXILR-51)
+    IF EXISTS (SELECT 1 FROM role_permission rp JOIN role r ON r.id = rp.role_id JOIN permission p ON p.id = rp.permission_id
+               WHERE r.code <> 'admin' AND NOT (r.code = 'warehouse_manager' AND p.code = 'catalog.availability')) THEN
+        RAISE EXCEPTION 'FAIL a non-admin role has an unexpected permission in the seed'; END IF;
+    RAISE NOTICE 'PASS seed: 11 roles, admin holds all permissions, only the documented non-admin grant';
 END $$;
 
 INSERT INTO app_user (id, full_name, email) VALUES ('00000000-0000-0000-0000-000000000001', 'Test Admin', 'Admin@Example.test');
