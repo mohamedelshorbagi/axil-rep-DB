@@ -16,6 +16,7 @@ None.
 
 ## Waiting for review
 - AXILR-53 follow-up: seed `pricing.manage` and `master_data.manage` permissions for the BE pricing and master-data APIs (`seed/R__pricing_permissions.sql`, admin only) with a constraint test. Checks: see PR.
+- AXILR-51 follow-up: seed `catalog.manage` (admin) and `catalog.availability` (admin, warehouse manager) permissions for the BE product catalog API (`seed/R__product_permissions.sql`) with a constraint test. Checks: see PR.
 - AXILR-55 Pharmacy schema: system codes, registration requests, documents (PR to dev). See PR for checks.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
