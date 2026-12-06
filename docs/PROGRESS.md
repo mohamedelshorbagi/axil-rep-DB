@@ -38,6 +38,7 @@ None.
 - AXILR-140 Master data suggestions and codes (V023): `master_data_suggestion` (doctor or pharmacy, changes as a from/to diff in json, pending to approved/rejected, rejection needs a reason, final once reviewed, proposal never edited) and `next_pharmacy_code()` / `next_doctor_code()` (PH-20001..., DR-10001... from sequences; start numbers are assumptions; a company with existing codes must move the sequences past its highest code at set-up). Checks run: `tests/run_tests.sh` on PG16 all passed (15 new checks); PG18 not run.
 - AXILR-143 Forecast and employee sales (V024): `forecast` (month and product unique, quantity >= 0), `employee_sales_import` (one row per uploaded file) and `employee_sales` (per employee, month and product, or the month total; a later upload replaces the figure). Parsing and preview are BE work. Checks run: `tests/run_tests.sh` on PG16 all passed (13 new checks); PG18 not run.
 - AXILR-148 SMS switches and web push (V025): three pharmacy columns `sms_special_discount`, `sms_offers`, `sms_points` (default on; password links and resets have no switch) and `web_push_subscription` (one per browser endpoint, removed with its user). Checks run: `tests/run_tests.sh` on PG16 all passed (9 new checks); PG18 not run.
+- AXILR-123 Sync support (V026): `sync_change` (increasing number, entity, row id, upsert/delete; written only by triggers on doctor, doctor_assignment, doctor_pharmacy, pharmacy, product, product_line, weekly_plan, plan_day, plan_item, deck_version, delivery_assignment; a maintenance job may purge old entries after `SET LOCAL axil.sync_purge = 'on'`), `client_operation` (idempotency record for client operations without their own table), views `flagged_checkin` (delivery and visit check-ins outside the zone or mocked) and `last_visit` (latest visit per doctor or pharmacy), and visit indexes. The tables for phone-made records already carry unique client ids. Which tables a phone downloads is an assumption to confirm with the mobile design. Checks run: `tests/run_tests.sh` on PG16 all passed (15 new checks); PG18 not run.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
@@ -79,7 +80,7 @@ None.
 | AXILR-116 | Returns schema | S9.1 | Done (V018) |
 | AXILR-118 | Points ledger, supplier invoices and offers schema | S9.2 | Done (V019) |
 | AXILR-120 | Notifications, device tokens and SMS delivery log schema | S10.1 | In Review |
-| AXILR-123 | Sync support: change tracking, client ids, reporting views/indexes | S10.2 | Backlog |
+| AXILR-123 | Sync support: change tracking, client ids, reporting views/indexes | S10.2 | Done (V026) |
 | AXILR-126 | Sales areas and per-pharmacy tele sales / sales rep assignment schema | G2 | Done (V020) |
 | AXILR-129 | Pharmacy stock record and visit availability schema | G3 | Done (V021) |
 | AXILR-134 | Doctor requests, reminders, joint visit and per-visit product rating schema | G5/G7 | Done (V022) |
