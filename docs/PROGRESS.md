@@ -31,6 +31,7 @@ None.
 - AXILR-113 Marketing schema (V016): `marketing_request` (rep, doctor, activity, requested amount; pending to approved/rejected/cancelled, rejection needs a reason, decided requests are final), `marketing_spend` (only on an approved request, receipt as stored_file, records never edited), `linked_pharmacy_sales` (one row per pharmacy and first-of-month). ROI maths and the 'pharmacy counts once' rule are for the BE. Activity types are free text (assumption; prototype list not re-checked). Checks run: `tests/run_tests.sh` on PG16 all passed (22 new checks); PG18 not run.
 - AXILR-114 Targets and expenses (V017): `target_period`, `target` (value / visits / coverage per rep and period, unique, coverage at most 100), `expense_claim` (type from expense_type, amount, date, receipt required as stored_file, submitted to approved/rejected, final once decided, facts frozen after sending). Payment is outside the system; no target alerts in V1. Checks run: `tests/run_tests.sh` on PG16 all passed (20 new checks); PG18 not run.
 - AXILR-116 Returns schema (V018): `return_request` (number, pharmacy, optional source order; submitted to approved/rejected, approved to received; rejection needs a reason; replacement order link; final once rejected or received) and `return_line` (product, quantity, expiry, batch; replacement product/quantity set only when deciding; condition sellable/damaged and received quantity set only against an approved return; what was returned never changes). Stock movements and the replacement order are written by the BE. Decision is stored on the request (no separate decision table). Checks run: `tests/run_tests.sh` on PG16 all passed (26 new checks); PG18 not run.
+- AXILR-118 Points, supplier invoices, offers (V019): `points_ledger` (append-only; earn needs a source and an expiry and happens once per order or invoice, redeem once per order, expire names the earned entry and happens once, adjust needs a note) with `points_balance` that never goes below zero and changes only through the ledger; `supplier_invoice` (receipt file, approve/reject, final once decided, points awarded; a repeated invoice number is indexed for a warning, not blocked); `offer` (EN/AR, time window, push or push+SMS with SMS estimate, optional area, draft to sent or cancelled, sent content frozen). Points maths, expiry job and who may approve are BE decisions. Checks run: `tests/run_tests.sh` on PG16 all passed (37 new checks); PG18 not run.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
@@ -70,7 +71,7 @@ None.
 | AXILR-113 | Marketing activity, spend and linked-pharmacy sales schema | S8.1 | Done (V016) |
 | AXILR-114 | Targets and expenses schema | S8.2 | Done (V017) |
 | AXILR-116 | Returns schema | S9.1 | Done (V018) |
-| AXILR-118 | Points ledger, supplier invoices and offers schema | S9.2 | Backlog |
+| AXILR-118 | Points ledger, supplier invoices and offers schema | S9.2 | Done (V019) |
 | AXILR-120 | Notifications, device tokens and SMS delivery log schema | S10.1 | In Review |
 | AXILR-123 | Sync support: change tracking, client ids, reporting views/indexes | S10.2 | Backlog |
 
