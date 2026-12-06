@@ -30,6 +30,16 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 | `registration_request` | Pending, approved or rejected request. Links to an existing pharmacy code (`pharmacy_id`) or carries the details of a new pharmacy. A rejection needs a reason, a decision needs `reviewed_at`, and only one pending request is allowed per existing pharmacy. |
 | `pharmacy_document` | License, commercial register, tax card or other file references (`storage_ref`) for a pharmacy or a request. File metadata and retention come with AXILR-124. |
 
+## Orders (AXILR-59, `migrations/V007__orders.sql`)
+| Table | Purpose |
+|---|---|
+| `customer_order` | One order. `order_no` is the readable number (identity, never reused). `status` is one of preorder, requested, awaiting, accepted, preparing, ontheway, delivered, cancelled, rejected. `payment_method` is cash or credit. `parent_order_id` links the pre-order part of a split order to the order it came from (same pharmacy, one level only). Totals snapshot: gross, product discount, cash discount (cash only), special discount (kind percent or egp, value, amount, who and when), points used and their value, net. A rejected order needs a reason. `placed_by_rep` marks an order a sales rep placed on the pharmacy's behalf. |
+| `order_line` | One row per product in an order: quantity requested and quantity accepted (tele sales may lower it, 0 removes the line from fulfilment), and the price snapshot (list price, product discount percent, net unit price) so later price changes never touch an old order. |
+| `order_status_history` | Every status change with who made it and why. Written by the BE. |
+| `saved_cart`, `saved_cart_line` | A cart a pharmacy keeps for later or reorder; names are unique per pharmacy ignoring case and spaces. The live cart stays on the device. |
+
+Lifecycle, enforced by a trigger on `customer_order`: a new order starts as requested or preorder. preorder goes to requested (stock arrived) or cancelled. requested goes to awaiting (special discount asked), accepted, rejected or cancelled. awaiting goes back to requested once the sales manager decides, or to rejected or cancelled. accepted goes to preparing, then ontheway, then delivered. Cancel is not possible after accepted. delivered, cancelled and rejected are final. Stock reservation, the delivery record and points are separate tasks (AXILR-71, 106, 118).
+
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
 - Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.
