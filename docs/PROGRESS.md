@@ -34,6 +34,7 @@ None.
 - AXILR-118 Points, supplier invoices, offers (V019): `points_ledger` (append-only; earn needs a source and an expiry and happens once per order or invoice, redeem once per order, expire names the earned entry and happens once, adjust needs a note) with `points_balance` that never goes below zero and changes only through the ledger; `supplier_invoice` (receipt file, approve/reject, final once decided, points awarded; a repeated invoice number is indexed for a warning, not blocked); `offer` (EN/AR, time window, push or push+SMS with SMS estimate, optional area, draft to sent or cancelled, sent content frozen). Points maths, expiry job and who may approve are BE decisions. Checks run: `tests/run_tests.sh` on PG16 all passed (37 new checks); PG18 not run.
 - AXILR-126 Sales areas and pharmacy assignment (V020): `sales_area` (company grouping, separate from the master-data area list), `pharmacy_sales_area` (one sales area per pharmacy), `pharmacy_assignment` (role tele_sales or sales_rep, one open per pharmacy and role, ended rows kept as history and frozen). Checks run: `tests/run_tests.sh` on PG16 all passed (18 new checks); PG18 not run.
 - AXILR-129 Pharmacy stock and visit availability (V021): `pharmacy_stock_record` (append-only history of counts, optional visit), `visit_availability` (one row per product per visit; unavailable means no quantity; locked with a completed visit), `visit_photo` (stored_file, may sync after completion, never deleted from a completed visit). V021 replaces `visit_child_guard()` (created in V014) so photos get the same late-sync allowance as voice notes. Checks run: `tests/run_tests.sh` on PG16 all passed (17 new checks); PG18 not run.
+- AXILR-134 Requests, reminders, joint visits, ratings (V022): `doctor_request` (open to resolved/declined, declined needs an answer, final once answered), `reminder` (due-job index), `joint_visit` (requested to accepted/declined, accepted to done, one open ask per manager and plan item or visit, nobody joins their own), `visit_product_rating` (1 to 5, one per product per visit, locked with the completed visit; the BE requires a rating for each product presented). Checks run: `tests/run_tests.sh` on PG16 all passed (27 new checks); PG18 not run.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
@@ -76,6 +77,9 @@ None.
 | AXILR-118 | Points ledger, supplier invoices and offers schema | S9.2 | Done (V019) |
 | AXILR-120 | Notifications, device tokens and SMS delivery log schema | S10.1 | In Review |
 | AXILR-123 | Sync support: change tracking, client ids, reporting views/indexes | S10.2 | Backlog |
+| AXILR-126 | Sales areas and per-pharmacy tele sales / sales rep assignment schema | G2 | Done (V020) |
+| AXILR-129 | Pharmacy stock record and visit availability schema | G3 | Done (V021) |
+| AXILR-134 | Doctor requests, reminders, joint visit and per-visit product rating schema | G5/G7 | Done (V022) |
 
 ## Next recommended tasks
 Foundation first, after the scaffold/stack approval and `dev` exist: the tasks of story S1.1 for this repo (AXILR-41 Identity schema: users, roles, permissions, scopes, sessions, audit log), then the rest in story order. Respect dependencies: a DB schema task precedes its BE task, which precedes its client tasks.
