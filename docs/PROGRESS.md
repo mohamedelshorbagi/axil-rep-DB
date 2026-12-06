@@ -20,6 +20,7 @@ None.
 - AXILR-56 follow-up: seed `registrations.review` (admin, tele sales) for the BE registration review API (`seed/R__registration_permissions.sql`) with a constraint test; the identity seed test now allows this grant. Checks: see PR.
 - AXILR-55 Pharmacy schema: system codes, registration requests, documents (PR to dev). See PR for checks.
 - AXILR-59 Orders schema (V007): `customer_order` with readable number, nine statuses and a lifecycle trigger, totals and discount snapshot, split pre-order parent; `order_line` with requested and accepted quantity and price snapshot; `order_status_history`; `saved_cart` and `saved_cart_line`. 55 constraint checks in `tests/orders_test.sql`; whole suite passes on PostgreSQL 16 (18 not run).
+- AXILR-104 Special discount request schema (V008): `special_discount_request` with one request per order (unique `order_id`), an optional note (up to 500 characters), status pending, approved or rejected, and the decision (percent up to 100, or an EGP value, always above zero) or a written rejection reason. A trigger makes a request start as pending, never move to another order, and never change once decided. Deleting an order removes its request; deleting a user keeps it. The BE copies an approved decision onto the order (`special_discount_*` columns from V007). 31 constraint checks in `tests/special_discount_request_test.sql`; whole suite passes on PostgreSQL 16 (18 not run).
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
@@ -49,7 +50,7 @@ None.
 | AXILR-102 | Pricing/loyalty rules and master data schema with defaults | S2.2 | In Review |
 | AXILR-55 | Pharmacy schema: system codes, registrations, documents, areas | S3.1 | In Review |
 | AXILR-59 | Orders schema | S3.2 | In Review |
-| AXILR-104 | Special discount request schema | S4.2 | Backlog |
+| AXILR-104 | Special discount request schema | S4.2 | In Review |
 | AXILR-106 | Delivery and check-in schema | S4.3 | Backlog |
 | AXILR-71 | Inventory schema: batches, movements, minimum levels, reservations | S5.1 | Backlog |
 | AXILR-76 | Doctors, specialties, territories and rep assignment schema | S6.1 | Backlog |
