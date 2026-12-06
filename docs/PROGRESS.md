@@ -37,6 +37,7 @@ None.
 - AXILR-134 Requests, reminders, joint visits, ratings (V022): `doctor_request` (open to resolved/declined, declined needs an answer, final once answered), `reminder` (due-job index), `joint_visit` (requested to accepted/declined, accepted to done, one open ask per manager and plan item or visit, nobody joins their own), `visit_product_rating` (1 to 5, one per product per visit, locked with the completed visit; the BE requires a rating for each product presented). Checks run: `tests/run_tests.sh` on PG16 all passed (27 new checks); PG18 not run.
 - AXILR-140 Master data suggestions and codes (V023): `master_data_suggestion` (doctor or pharmacy, changes as a from/to diff in json, pending to approved/rejected, rejection needs a reason, final once reviewed, proposal never edited) and `next_pharmacy_code()` / `next_doctor_code()` (PH-20001..., DR-10001... from sequences; start numbers are assumptions; a company with existing codes must move the sequences past its highest code at set-up). Checks run: `tests/run_tests.sh` on PG16 all passed (15 new checks); PG18 not run.
 - AXILR-143 Forecast and employee sales (V024): `forecast` (month and product unique, quantity >= 0), `employee_sales_import` (one row per uploaded file) and `employee_sales` (per employee, month and product, or the month total; a later upload replaces the figure). Parsing and preview are BE work. Checks run: `tests/run_tests.sh` on PG16 all passed (13 new checks); PG18 not run.
+- AXILR-148 SMS switches and web push (V025): three pharmacy columns `sms_special_discount`, `sms_offers`, `sms_points` (default on; password links and resets have no switch) and `web_push_subscription` (one per browser endpoint, removed with its user). Checks run: `tests/run_tests.sh` on PG16 all passed (9 new checks); PG18 not run.
 - AXILR-50 Catalog schema: product lines and products (PR to dev). See PR for checks.
 - AXILR-102 Pricing/loyalty rules and master data schema with defaults (PR to dev). See PR for checks.
 - AXILR-101 Per-company settings and module flags schema (PR to dev). See PR for checks.
@@ -84,6 +85,7 @@ None.
 | AXILR-134 | Doctor requests, reminders, joint visit and per-visit product rating schema | G5/G7 | Done (V022) |
 | AXILR-140 | Master data change suggestions and pharmacy/doctor codes schema | G8 | Done (V023) |
 | AXILR-143 | Forecast and employee sales upload schema | G9 | Done (V024) |
+| AXILR-148 | Per-pharmacy SMS switches and web push subscription schema | G11/G12 | Done (V025) |
 
 ## Next recommended tasks
 Foundation first, after the scaffold/stack approval and `dev` exist: the tasks of story S1.1 for this repo (AXILR-41 Identity schema: users, roles, permissions, scopes, sessions, audit log), then the rest in story order. Respect dependencies: a DB schema task precedes its BE task, which precedes its client tasks.
