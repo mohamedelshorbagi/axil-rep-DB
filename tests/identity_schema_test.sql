@@ -23,7 +23,9 @@ DO $$ BEGIN
     -- the only seeded grants outside admin: the warehouse manager switches product availability (AXILR-51), tele sales review registrations (AXILR-56)
     IF EXISTS (SELECT 1 FROM role_permission rp JOIN role r ON r.id = rp.role_id JOIN permission p ON p.id = rp.permission_id
                WHERE r.code <> 'admin' AND NOT (r.code = 'warehouse_manager' AND p.code = 'catalog.availability')
-                 AND NOT (r.code = 'tele_sales' AND p.code = 'registrations.review')) THEN
+                 AND NOT (r.code = 'tele_sales' AND p.code = 'registrations.review')
+                 -- the grants of seed/R__role_permission_grants.sql, checked exactly in role_permission_grants_test.sql (AXILR-164)
+                 AND p.code NOT IN ('decks.manage', 'deliveries.perform', 'deliveries.view', 'doctors.manage', 'doctors.view', 'employee_sales.manage', 'expenses.approve', 'expenses.submit', 'field.manage', 'field.rep', 'forecast.manage', 'forecast.view', 'fulfilment.manage', 'inventory.manage', 'inventory.view', 'marketing.manage', 'marketing.request', 'master_data.review', 'master_data.suggest', 'offers.manage', 'orders.desk', 'orders.place_for_pharmacy', 'orders.special_discount.decide', 'pharmacy_stock.record', 'pharmacy_stock.view', 'plans.edit', 'plans.review', 'points.manage', 'reports.view', 'sales_areas.manage', 'sales_areas.view', 'samples.manage', 'targets.manage', 'targets.view')) THEN
         RAISE EXCEPTION 'FAIL a non-admin role has an unexpected permission in the seed'; END IF;
     RAISE NOTICE 'PASS seed: 11 roles, admin holds all permissions, only the documented non-admin grants';
 END $$;
