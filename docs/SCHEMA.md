@@ -40,6 +40,20 @@ Plain SQL, lower_snake_case, forward-only Flyway migrations in `migrations/`, re
 
 Lifecycle, enforced by a trigger on `customer_order`: a new order starts as requested or preorder. preorder goes to requested (stock arrived) or cancelled. requested goes to awaiting (special discount asked), accepted, rejected or cancelled. awaiting goes back to requested once the sales manager decides, or to rejected or cancelled. accepted goes to preparing, then ontheway, then delivered. Cancel is not possible after accepted. delivered, cancelled and rejected are final. Stock reservation, the delivery record and points are separate tasks (AXILR-71, 106, 118).
 
+## District manager, samples and missed visits (AXILR-195, `migrations/V027__district_samples_missed_visits.sql`)
+| Table or object | Purpose |
+|---|---|
+| `app_user_manager_loop` trigger | Nobody can be managed by someone who reports to them. Approvals go to the direct manager and anyone above can step in, so the tree must have no loop. |
+| `app_user.last_sync_at` | When the rep's phone last synced (district dashboard). |
+| `sample_allocation` | Units of a product planned for a rep in a month (first of month, 0 or more). Handing them over is still a `sample_movement`. |
+| `sample_request` | A rep asks for more units: pending, then approved or rejected (reason required). The first decision is final; only a pending request can be withdrawn. `client_request_id` makes a retry safe. |
+| `sample_movement.sample_request_id` | The allocation movement that fills an approved request: once per request, same rep, product and units. |
+| `joint_visit.requested_for`, `proposed_for` | The time the rep asked for and another time the manager offers. Both change only while the request is open. The web app's "pending" is `requested` and "confirmed" is `accepted`. |
+| `product_line_target` | Sales value per rep, product line and target period, next to the overall `target` (whose key is unchanged). |
+| `plan_item_missed`, `mark_missed_visits(day)` | A planned visit of an approved plan with no visit is marked missed by the morning job (repeatable, returns how many were new). The rep adds a reason; a visit on the same plan item that arrives later, for example offline, clears the mark. Rows are never deleted. |
+
+Settings added: `locale.time_zone` (default Africa/Cairo) and `visits.missed_mark_hour` (default 6), read by the backend job that calls `mark_missed_visits` for the previous local day.
+
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
 - Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.

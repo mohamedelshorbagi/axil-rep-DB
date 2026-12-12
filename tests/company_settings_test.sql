@@ -9,7 +9,7 @@ BEGIN
 END; $$;
 
 DO $$ BEGIN
-  IF (SELECT count(*) FROM company_setting) <> 11 THEN RAISE EXCEPTION 'FAIL expected 11 default settings'; END IF;
+  IF (SELECT count(*) FROM company_setting) <> 13 THEN RAISE EXCEPTION 'FAIL expected 13 default settings'; END IF;
   IF (SELECT count(*) FROM app_module) <> 14 THEN RAISE EXCEPTION 'FAIL expected 14 modules'; END IF;
   RAISE NOTICE 'PASS defaults seeded (11 settings, 14 modules)';
 END $$;

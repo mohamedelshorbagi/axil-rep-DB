@@ -10,7 +10,9 @@ INSERT INTO company_setting (key, value, description) VALUES
  ('gps.medical_visit_radius_m',   '200',                 'ASSUMED medical rep visit zone (metres); confirm with the client'),
  ('validation.rejection_reason_min_chars', '10',         'ASSUMED minimum length of a rejection reason'),
  ('sync.offline_conflict_rule',   '"server_wins"',       'ASSUMED offline conflict rule; confirm with the client'),
- ('retention.files_years',        '2',                   'Default file retention in years')
+ ('retention.files_years',        '2',                   'Default file retention in years'),
+ ('locale.time_zone',             '"Africa/Cairo"',      'Company time zone (IANA name) for day boundaries such as missed visits'),
+ ('visits.missed_mark_hour',      '6',                   'Local hour the next morning when planned visits not made are marked missed')
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO app_module (code, name_en, name_ar, sort_order) VALUES
