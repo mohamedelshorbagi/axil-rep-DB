@@ -1,7 +1,7 @@
 # Migration runner for one company database: migrations, seed and first-administrator provisioning in one image.
-# FLYWAY_IMAGE has no default on purpose: the Flyway version is pinned and approved separately (docs/STACK.md, "version pinned at scaffold").
-#   docker build --build-arg FLYWAY_IMAGE=<approved flyway image tag> -f provision/Dockerfile -t axil-rep-db .
-ARG FLYWAY_IMAGE
+# Flyway 13.14.0 approved by the project owner on 2026-12-12 (docs/STACK.md). Change it only with a new approval.
+#   docker build -f provision/Dockerfile -t axil-rep-db .
+ARG FLYWAY_IMAGE=flyway/flyway:13.14.0
 FROM ${FLYWAY_IMAGE}
 
 USER root

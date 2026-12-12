@@ -6,7 +6,7 @@ Status date: 2026-12-02. The repository has no code yet, so nothing below has be
 | Item | Choice | Version / status |
 |---|---|---|
 | Database engine | PostgreSQL | 18 (18.7 was the newest 18.x on 12 Nov 2026, verified). 19 was released 19 Nov 2026 and is deliberately not used yet |
-| Migration tool | Flyway (plain SQL, forward-only) | decided (D1); version pinned at scaffold |
+| Migration tool | Flyway (plain SQL, forward-only) | decided (D1); Flyway 13.14.0 (official image `flyway/flyway:13.14.0`, released 2026-12-10), approved by the owner 2026-12-12; pinned in `provision/Dockerfile` |
 | Naming | lower_snake_case tables and columns | decided (defaults accepted 2026-12-03) |
 | Schema tests | SQL tests run in CI against a throwaway PostgreSQL 18 | decided (defaults accepted 2026-12-03) |
 | CI | GitHub Actions: apply migrations to an empty database, then on top of the previous release | deferred by the owner; GitHub CI comes later |

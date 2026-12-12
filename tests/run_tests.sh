@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Applies every migration to an empty throwaway PostgreSQL, then the seed twice, then runs the
 # SQL constraint tests. Needs the PostgreSQL server binaries (PGBIN) and runs as a non-root user.
-# Usage: PGBIN=/usr/lib/postgresql/16/bin tests/run_tests.sh
+# Listens on 127.0.0.1 only (works on Linux and Windows). Usage: PGBIN=/usr/lib/postgresql/18/bin tests/run_tests.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -11,9 +11,9 @@ WORK="$(mktemp -d)"
 PORT="${PGPORT:-54329}"
 trap '"$PGBIN/pg_ctl" -D "$WORK/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$WORK"' EXIT
 
-"$PGBIN/initdb" -D "$WORK/data" -A trust -U postgres >/dev/null
-"$PGBIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -k $WORK -c listen_addresses=''" -w -l "$WORK/log" start >/dev/null
-PSQL=("$PGBIN/psql" -h "$WORK" -p "$PORT" -U postgres -v ON_ERROR_STOP=1 -q)
+"$PGBIN/initdb" -D "$WORK/data" -A trust -U postgres -E UTF8 --locale=C >/dev/null
+"$PGBIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -c listen_addresses=127.0.0.1" -w -l "$WORK/log" start </dev/null >/dev/null
+PSQL=("$PGBIN/psql" -X -h 127.0.0.1 -p "$PORT" -U postgres -v ON_ERROR_STOP=1 -q)
 
 "${PSQL[@]}" -c "CREATE DATABASE axil_test" >/dev/null
 DB=(-d axil_test)
