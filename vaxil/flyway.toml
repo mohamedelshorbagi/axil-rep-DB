@@ -1,0 +1,27 @@
+databaseType = "PostgreSql"
+id = "62037aa3-ff41-4ece-923a-5cdfa4d43c08"
+name = "vaxil"
+
+[flyway]
+callbackLocations = [ "filesystem:callbacks" ]
+locations = [ "filesystem:migrations", "filesystem:../seed" ]
+mixed = true
+outOfOrder = false
+cleanDisabled = true
+schemaModelLocation = "schema-model"
+sqlMigrationPrefix = "V"
+repeatableSqlMigrationPrefix = "R"
+sqlMigrationSuffixes = [ ".sql" ]
+validateMigrationNaming = true
+
+[flywayDesktop]
+developmentEnvironment = "development"
+shadowEnvironment = "shadow"
+showDeploymentDecision = true
+
+[redgateCompare]
+filterFile = "filter.rgf"
+
+[environments.vaxil]
+url = "jdbc:postgresql://db87156.public.databaseasp.net:5432/db87156"
+displayName = "vaxil"
