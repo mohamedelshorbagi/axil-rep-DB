@@ -54,6 +54,14 @@ Lifecycle, enforced by a trigger on `customer_order`: a new order starts as requ
 
 Settings added: `locale.time_zone` (default Africa/Cairo) and `visits.missed_mark_hour` (default 6), read by the backend job that calls `mark_missed_visits` for the previous local day.
 
+## Joined visits (AXILR-199, `migrations/V029__joined_visits.sql`)
+- `joint_visit` is the participant list. The owner (plan or visit `rep_id`) is not listed; rows that are `accepted` or `done` took part, so type = 1 + participants (view `visit_participant`). `source` is `rep_request` or `manager_join`; `left` is new.
+- At most two participants, nobody twice, only managers above the owner, no change once the visit is completed, no two visits of a manager at the same start time (checked when joining and when a manager plans their own).
+- `plan_item` can be moved (`change_reason`) or cancelled (`cancelled_at`, `cancel_reason`), also in an approved plan; not once made or marked missed. A move stays inside the plan's week.
+- A District or Area Manager may plan doctors of the reps below them and records that visit with `visit.check_in_method = 'manual'` (no position).
+- Removing a planned visit from a draft or sent plan releases its participants; the backend re-adds them when it rewrites a plan.
+- Rows that existed before are not re-checked; accepted and done ones count as participants.
+
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
 - Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.
