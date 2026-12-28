@@ -66,6 +66,8 @@ DO $$ BEGIN
       ('area_manager','pharmacy_stock.view'),
       ('area_manager','reports.view'),
       ('area_manager','samples.manage'),
+      ('area_manager','plans.edit'),
+      ('district_manager','plans.edit'),
       ('district_manager','doctors.view'),
       ('district_manager','doctors.manage'),
       ('district_manager','plans.review'),
@@ -120,7 +122,7 @@ DO $$ BEGIN
     EXCEPT
     SELECT r.code, p.code FROM role_permission rp JOIN role r ON r.id = rp.role_id JOIN permission p ON p.id = rp.permission_id)
   ) THEN RAISE EXCEPTION 'FAIL an approved grant is missing'; END IF;
-  IF (SELECT count(*) FROM role_permission rp JOIN permission p ON p.id = rp.permission_id WHERE p.code IN ('decks.manage', 'deliveries.perform', 'deliveries.view', 'doctors.manage', 'doctors.view', 'employee_sales.manage', 'expenses.approve', 'expenses.submit', 'field.manage', 'field.rep', 'forecast.manage', 'forecast.view', 'fulfilment.manage', 'inventory.manage', 'inventory.view', 'marketing.manage', 'marketing.request', 'master_data.review', 'master_data.suggest', 'offers.manage', 'orders.desk', 'orders.place_for_pharmacy', 'orders.special_discount.decide', 'pharmacy_stock.record', 'pharmacy_stock.view', 'plans.edit', 'plans.review', 'points.manage', 'reports.view', 'sales_areas.manage', 'sales_areas.view', 'samples.manage', 'targets.manage', 'targets.view')) <> 113
+  IF (SELECT count(*) FROM role_permission rp JOIN permission p ON p.id = rp.permission_id WHERE p.code IN ('decks.manage', 'deliveries.perform', 'deliveries.view', 'doctors.manage', 'doctors.view', 'employee_sales.manage', 'expenses.approve', 'expenses.submit', 'field.manage', 'field.rep', 'forecast.manage', 'forecast.view', 'fulfilment.manage', 'inventory.manage', 'inventory.view', 'marketing.manage', 'marketing.request', 'master_data.review', 'master_data.suggest', 'offers.manage', 'orders.desk', 'orders.place_for_pharmacy', 'orders.special_discount.decide', 'pharmacy_stock.record', 'pharmacy_stock.view', 'plans.edit', 'plans.review', 'points.manage', 'reports.view', 'sales_areas.manage', 'sales_areas.view', 'samples.manage', 'targets.manage', 'targets.view')) <> 115
     THEN RAISE EXCEPTION 'FAIL a role holds an AXILR-164 permission it was not approved for'; END IF;
-  RAISE NOTICE 'PASS AXILR-164: 34 permissions, 113 role grants, nothing beyond the approved list';
+  RAISE NOTICE 'PASS AXILR-164: 34 permissions, 115 role grants, nothing beyond the approved list';
 END $$;

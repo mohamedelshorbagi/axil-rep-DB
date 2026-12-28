@@ -13,6 +13,7 @@ CREATE OR REPLACE FUNCTION pg_temp.expect_eq(actual bigint, expected bigint, lab
 BEGIN IF actual IS DISTINCT FROM expected THEN RAISE EXCEPTION 'FAIL % (got %, expected %)', label, actual, expected; END IF; RAISE NOTICE 'PASS %', label; END; $$;
 
 INSERT INTO app_user (id, full_name, email) VALUES ('00000000-0000-0000-0000-000000000fa1', 'Req Rep', 'reqrep@rq.test'), ('00000000-0000-0000-0000-000000000fa2', 'Req Mgr', 'reqmgr@rq.test');
+UPDATE app_user SET manager_id = '00000000-0000-0000-0000-000000000fa2' WHERE id = '00000000-0000-0000-0000-000000000fa1';
 INSERT INTO doctor (id, full_name) VALUES ('00000000-0000-0000-0000-000000000ff1', 'Req Doc');
 INSERT INTO product_line (id, code, name_en, name_ar) VALUES ('00000000-0000-0000-0000-000000000fb1', 'RQL', 'Line', 'خط');
 INSERT INTO product (id, code, line_id, name_en, name_ar, pharmacy_price, public_price) VALUES ('00000000-0000-0000-0000-000000000fc1', 'RQP1', '00000000-0000-0000-0000-000000000fb1', 'Drug', 'دواء', 10, 12);
