@@ -62,6 +62,11 @@ Settings added: `locale.time_zone` (default Africa/Cairo) and `visits.missed_mar
 - Removing a planned visit from a draft or sent plan releases its participants; the backend re-adds them when it rewrites a plan.
 - Rows that existed before are not re-checked; accepted and done ones count as participants.
 
+## Core Rate targets (AXILR-200, `migrations/V030__core_rate_targets.sql`)
+- `core_rate_target_default` (`user_id`, `effective_from`, `visits_per_day`): the daily target from a date onward.
+- `core_rate_target_day` (`user_id`, `day`, `visits`): the target of one date. Both allow zero.
+- A day's target (backend rule): the override; else 0 on a day planned as other than field work; else the latest default that has started; else 0.
+
 ## Conventions
 - Primary keys are `uuid` (`gen_random_uuid()`), except `audit_log` which uses an identity `bigint`.
 - Timestamps are `timestamptz`. `updated_at` is maintained by the `set_updated_at()` trigger function.
